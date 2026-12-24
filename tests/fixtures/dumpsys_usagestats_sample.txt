@@ -1,0 +1,32 @@
+user=0
+  interval=daily
+  file=1761868800000
+    timeRange="..."
+    packages
+      package=com.instagram.android totalTimeUsed=600000 lastTimeUsed=1761900000000 totalTimeVisible=610000 lastTimeVisible=1761900000000 appLaunchCount=3
+    events
+      time=1761899000000 type=SCREEN_INTERACTIVE package=android flags=0x0
+      time=1761899001000 type=KEYGUARD_HIDDEN package=android flags=0x0
+      time=1761899002000 type=ACTIVITY_RESUMED package=com.sec.android.app.launcher class=com.android.launcher3.uioverrides.QuickstepLauncher instanceId=11 taskRootPackage=com.sec.android.app.launcher flags=0x0
+      time=1761899005000 type=ACTIVITY_PAUSED package=com.sec.android.app.launcher class=com.android.launcher3.uioverrides.QuickstepLauncher instanceId=11 flags=0x0
+      time=1761899005100 type=ACTIVITY_RESUMED package=com.instagram.android class=com.instagram.mainactivity.InstagramMainActivity instanceId=58312 taskRootPackage=com.instagram.android taskRootClass=com.instagram.mainactivity.InstagramMainActivity flags=0x0
+      time=1761899300000 type=NOTIFICATION_INTERRUPTION package=com.whatsapp channelId=individual_chat flags=0x0
+      time=1761899605100 type=ACTIVITY_PAUSED package=com.instagram.android class=com.instagram.mainactivity.InstagramMainActivity instanceId=58312 flags=0x0
+      time=1761899605200 type=ACTIVITY_RESUMED package=com.whatsapp class=com.whatsapp.home.ui.HomeActivity instanceId=777 taskRootPackage=com.whatsapp flags=0x0
+      time=1761899665200 type=ACTIVITY_PAUSED package=com.whatsapp class=com.whatsapp.home.ui.HomeActivity instanceId=777 flags=0x0
+      time=1761899665300 type=ACTIVITY_STOPPED package=com.whatsapp class=com.whatsapp.home.ui.HomeActivity instanceId=777 flags=0x0
+      time=1761899665400 type=ACTIVITY_RESUMED package=com.google.android.youtube class=com.google.android.apps.youtube.app.watchwhile.WatchWhileActivity instanceId=9 flags=0x0
+      time=1761900565400 type=SCREEN_NON_INTERACTIVE package=android flags=0x0
+      time=1761900565500 type=KEYGUARD_SHOWN package=android flags=0x0
+    configurations
+      config=en-rIN totalTime=100 lastTime=1761900000000 count=1
+    event aggregations
+      screen-interactive: 1x for 1565400
+Last 24 hour events (beginTime=1761813600000 endTime=1761900000000)
+    time=1761899005100 type=ACTIVITY_RESUMED package=com.instagram.android class=com.instagram.mainactivity.InstagramMainActivity instanceId=58312 taskRootPackage=com.instagram.android taskRootClass=com.instagram.mainactivity.InstagramMainActivity flags=0x0
+    time=1761899605100 type=ACTIVITY_PAUSED package=com.instagram.android class=com.instagram.mainactivity.InstagramMainActivity instanceId=58312 flags=0x0
+    time=1761901000000 type=SCREEN_INTERACTIVE package=android flags=0x0
+    time=1761901001000 type=KEYGUARD_HIDDEN package=android flags=0x0
+    time=1761901002000 type=ACTIVITY_RESUMED package=com.instagram.android class=com.instagram.mainactivity.InstagramMainActivity instanceId=60000 flags=0x0
+    time=1761901062000 type=ACTIVITY_RESUMED package=com.instagram.android class=com.instagram.reels.ReelViewerActivity instanceId=60001 flags=0x0
+    time=1761901062050 type=ACTIVITY_PAUSED package=com.instagram.android class=com.instagram.mainactivity.InstagramMainActivity instanceId=60000 flags=0x0

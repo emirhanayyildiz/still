@@ -1,0 +1,166 @@
+# timetrack configuration. Copy lives at ~/.config/timetrack/config.yaml
+# (create it with `timetrack config init`). Everything stays on this machine.
+
+collector:
+  afk_timeout: 180            # seconds without input before you count as AFK
+  flush_interval: 30          # seconds between DB flushes of the open session
+  min_session_seconds: 1.0    # shorter sessions (title flicker, alt-tab) merge into the next one
+  media_counts_as_active: true   # a playing video/music in the focused app is not AFK
+  lock_poll_command: "dms ipc call lock isLocked"   # prints true/false; "" to disable
+  lock_poll_interval: 10
+
+# A "day" ends at this hour, so 1am scrolling counts toward the previous evening.
+day_start_hour: 4
+
+# Browser window titles -> site. The Firefox helper extension prefixes titles
+# with "[host/path]"; that is detected automatically. These rules are the fallback
+# for plain titles. `title` is matched against the title with the browser suffix
+# ("— Mozilla Firefox") removed. First match wins.
+browsers: ["firefox", "firefox-esr", "org.mozilla.firefox", "chromium", "google-chrome", "brave-browser", "zen"]
+site_rules:
+  - {title: "(?i)#shorts\\b.* - YouTube$", site: "youtube.com/shorts"}
+  - {title: "(?i)^YouTube Shorts|Shorts - YouTube$", site: "youtube.com/shorts"}
+  - {title: " - YouTube( Music)?$", site: "youtube.com"}
+  - {title: "^YouTube$", site: "youtube.com"}
+  - {title: "(?i)• Instagram|Instagram photos and videos|^Instagram$", site: "instagram.com"}
+  - {title: "(?i)reddit|^r/\\w+", site: "reddit.com"}
+  - {title: "(?i)/ X$|on X: |^X$|Twitter", site: "x.com"}
+  - {title: "(?i)GitHub", site: "github.com"}
+  - {title: "(?i)Stack Overflow", site: "stackoverflow.com"}
+  - {title: "(?i)LeetCode", site: "leetcode.com"}
+  - {title: "(?i)^Claude$| - Claude$", site: "claude.ai"}
+  - {title: "(?i)ChatGPT", site: "chatgpt.com"}
+  - {title: "(?i)Gmail", site: "mail.google.com"}
+  - {title: "(?i)WhatsApp", site: "web.whatsapp.com"}
+  - {title: "(?i)Netflix", site: "netflix.com"}
+  - {title: "(?i)Prime Video", site: "primevideo.com"}
+  - {title: "(?i)JioHotstar|Hotstar", site: "hotstar.com"}
+  - {title: "(?i)NPTEL", site: "nptel.ac.in"}
+  - {title: "(?i)Coursera", site: "coursera.org"}
+  - {title: "(?i)LinkedIn", site: "linkedin.com"}
+  - {title: "(?i)Hugging Face|· (Datasets|Models|Spaces)$", site: "huggingface.co"}
+  - {title: "(?i)Kaggle", site: "kaggle.com"}
+  - {title: "(?i)Google Search$| - Google Search", site: "google.com"}
+  - {title: "(?i)Google Docs|Google Sheets|Google Slides", site: "docs.google.com"}
+
+# Friendly names for laptop app_ids. App ids listed in `generic_app_ids` are
+# wrappers (e.g. Electron) where the window title is the real app name.
+app_names:
+  com.microsoft.VSCode: VS Code
+  code: VS Code
+  kitty: Terminal (kitty)
+  org.gnome.Nautilus: Files
+  firefox: Firefox
+generic_app_ids: ["electron"]
+
+# Window titles matching these are stored as "[redacted]".
+redact:
+  - {app: "(?i)keepassxc|bitwarden|1password"}
+  - {title: "(?i)private browsing"}
+
+phone:
+  # Package -> friendly name (the S24's Samsung packages included).
+  names:
+    com.instagram.android: Instagram
+    com.google.android.youtube: YouTube
+    com.whatsapp: WhatsApp
+    com.whatsapp.w4b: WhatsApp Business
+    com.reddit.frontpage: Reddit
+    com.twitter.android: X
+    com.snapchat.android: Snapchat
+    com.facebook.katana: Facebook
+    com.linkedin.android: LinkedIn
+    com.google.android.gm: Gmail
+    com.discord: Discord
+    com.Slack: Slack
+    org.telegram.messenger: Telegram
+    com.spotify.music: Spotify
+    com.netflix.mediaclient: Netflix
+    in.startv.hotstar: JioHotstar
+    com.android.chrome: Chrome
+    com.sec.android.app.sbrowser: Samsung Internet
+    org.mozilla.firefox: Firefox
+    com.google.android.apps.youtube.music: YouTube Music
+    com.anthropic.claude: Claude
+    com.openai.chatgpt: ChatGPT
+    com.samsung.android.messaging: Messages
+    com.samsung.android.dialer: Phone
+    com.sec.android.app.camera: Camera
+    com.sec.android.gallery3d: Gallery
+    com.samsung.android.app.notes: Samsung Notes
+    com.google.android.apps.maps: Maps
+    com.phonepe.app: PhonePe
+    net.one97.paytm: Paytm
+    com.google.android.apps.nbu.paisa.user: Google Pay
+    in.swiggy.android: Swiggy
+    com.application.zomato: Zomato
+    in.amazon.mShop.android.shopping: Amazon
+    com.duolingo: Duolingo
+    com.coursera.android: Coursera
+    app.revanced.android.youtube: YouTube (ReVanced)
+    com.brave.browser: Brave
+    com.opera.browser: Opera
+    com.samsung.android.incallui: Phone call
+    org.documentfoundation.libreoffice: LibreOffice
+    com.google.android.googlequicksearchbox: Google
+    com.lagradost.cloudstream3: CloudStream
+    in.org.npci.upiapp: BHIM UPI
+    com.google.android.apps.nbu.files: Files
+    com.sec.android.app.myfiles: My Files
+    com.zerodha.kite3: Kite
+  # Not counted as screen time (home screen, system UI, keyboards).
+  ignore: ["com.sec.android.app.launcher", "com.android.systemui", "com.samsung.android.honeyboard",
+           "com.google.android.inputmethod.latin", "com.android.settings.intelligence"]
+  # Apps whose whole foreground time counts as short-form video. Android doesn't
+  # expose Instagram's Reels screen separately (it's all InstagramMainActivity),
+  # so add com.instagram.android here if your Instagram time is mostly Reels.
+  short_form_packages: []
+  # Install/uninstall of these is recorded on every sync (delete-and-reinstall cycles).
+  track_installs: ["com.instagram.android", "com.reddit.frontpage", "com.twitter.android",
+                   "com.snapchat.android", "com.zhiliaoapp.musically", "com.facebook.katana"]
+  # Distracting time (score < 0, laptop + phone) the phone marks on Today, with one quiet
+  # notification the first time a day crosses it. null turns it off.
+  daily_distracting_limit_min: 60
+  adb_serial: ""              # e.g. "192.168.1.20:37099"; empty = auto (mDNS / first device)
+
+# Live desktop nudges from the collector (notify-send). 0 disables.
+nudges:
+  enabled: true
+  short_form_minutes: 5       # continuous Shorts/Reels on the laptop before a nudge
+  break_after_minutes: 90     # unbroken screen time before a break reminder
+  downtime: [23, 6]           # distracting apps between these hours get a nudge; [] disables
+  recap_hour: 22              # end-of-day summary notification at this hour; null disables
+
+# Focus sessions (`timetrack focus`, or started from the phone).
+focus:
+  laptop_dnd: true            # noctalia Do Not Disturb during a session, put back as it was after
+
+deep_work:
+  min_minutes: 25             # productive stretch needed to count as deep work
+  max_interruption_seconds: 60   # brief non-productive blips allowed inside a block
+  min_score: 2                # only +2 (work/code) builds deep work; set 1 to include learning
+
+doomscroll:
+  min_minutes: 20             # continuous distracting session length
+  max_score: -2               # only categories this distracting count (social, shorts)
+  late_night_start: 23        # hour; late night runs until day_start_hour
+  pickup_burst: 8             # unlocks within one hour
+
+goals:
+  - {name: "Instagram < 30 min/day", kind: max, minutes: 30, match: {label: "(?i)instagram"}}
+  - {name: "Short-form video < 10 min/day", kind: max, minutes: 10, match: {short_form: "True"}}
+  - {name: "Social < 60 min/day", kind: max, minutes: 60, match: {category: "Social/Distraction"}}
+  - {name: "Deep work ≥ 3h/day", kind: min, minutes: 180, metric: deep_work}
+  - {name: "Pickups < 60/day", kind: max, count: 60, metric: pickups}
+
+# Phone sync through the encrypted relay (`timetrack pair`, service `timetrack-relay`).
+relay:
+  stale_after_hours: 24       # alert when no phone data has arrived for this long
+  unreachable_after_hours: 6  # alert when the relay has not answered for this long
+  publish_every_minutes: 15   # refresh the phone's summary at least this often
+  poll_seconds: 60            # check for uploads this often while the WebSocket is down
+
+ollama:
+  enabled: false
+  url: "http://127.0.0.1:11434"
+  model: "qwen3:4b-instruct-2507-q4_K_M"

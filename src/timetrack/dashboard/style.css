@@ -1,0 +1,125 @@
+/* still / timetrack dashboard: the phone app's look. Black, JetBrains Mono, square 1 px outlines,
+   white-filled selection, dim small-caps labels, no gradients, shadows or rounded corners. */
+@font-face {font-family: "JetBrains Mono"; font-weight: 400; font-style: normal;
+  src: url("/app/static/JetBrainsMono-Regular.ttf") format("truetype");}
+@font-face {font-family: "JetBrains Mono"; font-weight: 500 700; font-style: normal;
+  src: url("/app/static/JetBrainsMono-Medium.ttf") format("truetype");}
+
+:root {
+  --black: #000; --white: #fff; --text: #e9e9ea; --mid: #8b8b90; --dim: #47474b;
+  --cell: #1a1a1c; --line: #111113; --border: #2a2a2e; --accent: #ff6a5e;
+  --mono: "JetBrains Mono", ui-monospace, "DejaVu Sans Mono", monospace;
+}
+
+html, body, .stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"], [data-testid="stSidebar"] {
+  background: var(--black) !important; color: var(--text);}
+.stApp, .stApp *:not([data-testid="stIconMaterial"]):not([class*="material"]) {font-family: var(--mono) !important;}
+.stApp *, .stApp *::before, .stApp *::after {box-shadow: none !important; text-shadow: none !important;}
+[data-testid="stHeader"] {height: 0; min-height: 0; background: transparent !important;}
+[data-testid="stToolbar"], [data-testid="stDecoration"] {display: none;}
+.block-container {padding-top: 2.2rem; max-width: 1400px;}
+::selection {background: var(--white); color: var(--black);}
+
+/* square everything: BaseWeb and Streamlit both round their corners with emotion classes */
+.stApp [data-baseweb], .stApp [data-baseweb] *, .stApp button, .stApp input, .stApp textarea,
+.stApp [data-testid="stVerticalBlockBorderWrapper"], .stApp [data-testid="stAlert"],
+.stApp [data-testid="stExpander"], .stApp [data-testid="stExpander"] details,
+.stApp [data-testid="stDataFrame"], .stApp [data-testid="stPlotlyChart"], .stApp [data-testid="stMetricDelta"],
+.stApp [data-testid="stProgress"] *, .stApp code {border-radius: 0 !important;}
+
+/* section labels: dim small caps, wide spacing (the phone's "APPS" / "URGES TODAY") */
+.stApp h1, .stApp h2, .stApp h3, .stApp h4, .stApp h5, .stApp h6,
+.stApp [data-testid="stHeading"] * {
+  font-size: .72rem !important; font-weight: 400 !important; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--dim) !important; padding: 1.2rem 0 .3rem !important; line-height: 1.4 !important;}
+.tt-head {font-size: .9rem; letter-spacing: .08em; color: var(--mid); padding: .35rem 0;}
+.tt-head b {color: var(--white); font-weight: 400;}
+.tt-head .demo {border: 1px solid var(--border); color: var(--mid); font-size: .65rem; letter-spacing: .2em;
+  text-transform: uppercase; padding: 1px 6px; margin-left: .6rem;}
+.stApp [data-testid="stCaptionContainer"], .stApp small {color: #6e6e73 !important; font-size: .75rem !important;
+  letter-spacing: .04em;}
+.stApp a {color: var(--text); text-decoration: underline; text-decoration-color: var(--dim);}
+.stApp hr {border-color: var(--line);}
+
+/* tabs: dim labels, white when selected, hairline under */
+.stApp [data-baseweb="tab-list"] {gap: 1.4rem; border-bottom: 1px solid var(--line); background: transparent;}
+.stApp [data-baseweb="tab-border"] {background: var(--line) !important; height: 1px;}
+.stApp button[role="tab"] {color: var(--dim); text-transform: uppercase; letter-spacing: .16em; padding: .6rem 0;
+  background: transparent !important;}
+.stApp button[role="tab"] p {font-size: .72rem !important; letter-spacing: .16em; color: inherit !important;}
+.stApp button[role="tab"][aria-selected="true"] {color: var(--white);}
+.stApp button[role="tab"]:hover {color: var(--text);}
+.stApp [data-baseweb="tab-highlight"] {background: var(--white) !important; height: 1px;}
+
+/* buttons: square outlines; the selected / primary one is inverted (white fill, black text) */
+.stApp [data-testid^="stBaseButton"], .stApp button[data-variant] {
+  background: var(--black); border: 1px solid var(--border); color: var(--text); text-transform: uppercase;
+  letter-spacing: .08em; transition: none; padding: .25rem .6rem;}
+.stApp [data-testid^="stBaseButton"] p, .stApp button[data-variant] p {font-size: .7rem !important; letter-spacing: .08em; color: inherit !important;}
+.stApp [data-testid^="stBaseButton"]:hover, .stApp button[data-variant]:hover {border-color: var(--mid); color: var(--white);}
+.stApp [data-testid="stBaseButton-segmented_controlActive"], .stApp [data-testid="stBaseButton-primary"],
+.stApp [data-testid="stBaseButton-pillsActive"], .stApp button[data-variant][aria-checked="true"] {background: var(--white) !important; color: var(--black) !important;
+  border-color: var(--white) !important;}
+.stApp [data-testid="stBaseButton-segmented_controlActive"] p, .stApp button[data-variant][aria-checked="true"] p,
+.stApp [data-testid="stBaseButton-primary"] p {color: var(--black) !important;}
+.stApp [data-testid="stWidgetLabel"] p {font-size: .68rem !important; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--dim) !important;}
+.stApp [data-testid^="stBaseButton"]:disabled {color: var(--dim); background: var(--cell);}
+[data-testid="stButtonGroup"] {gap: 0;}
+
+/* inputs: black fields, 1 px borders, white focus */
+.stApp [data-baseweb="input"], .stApp [data-baseweb="select"] > div, .stApp [data-baseweb="base-input"],
+.stApp [data-testid="stDateInputField"], .stApp [data-testid="stTextInputRootElement"],
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"] > div, .stApp [data-testid="stNumberInputContainer"],
+.stApp textarea {background: var(--black) !important;
+  border: 1px solid var(--border) !important;}
+.stApp [data-testid="stTextInputRootElement"]:focus-within, .stApp [data-baseweb="input"]:focus-within, .stApp [data-baseweb="select"]:focus-within > div {
+  border-color: var(--white) !important;}
+.stApp input {color: var(--text) !important; background: transparent !important;}
+.stApp [data-baseweb="popover"] *, .stApp [data-baseweb="menu"] {background: var(--black) !important;
+  border-color: var(--border);}
+.stApp [data-baseweb="calendar"] * {background: var(--black); color: var(--text);}
+.stApp [role="option"]:hover, .stApp [aria-selected="true"][role="option"] {background: var(--cell) !important;}
+
+/* cards, expanders and bordered containers: 1 px outline, no fill */
+.stApp [data-testid="stVerticalBlockBorderWrapper"], .stApp [data-testid="stExpander"] details {
+  border: 1px solid var(--border); background: var(--black);}
+.stApp [data-testid="stAlert"], .stApp [data-testid="stAlertContainer"] {background: var(--black) !important;
+  border: 1px solid var(--border); color: var(--mid) !important;}
+.stApp [data-testid="stAlert"] * {background: transparent !important; color: var(--mid) !important;}
+.stApp [data-baseweb="select"] div {background: transparent !important;}
+.stApp [data-baseweb="select"] > div, .stApp [data-testid="stSelectbox"] > div > div {background: var(--black) !important; border: 1px solid var(--border) !important;}
+.tt-card {border: 1px solid var(--border); padding: 12px 14px; margin-bottom: 10px; background: var(--black);}
+.tt-card b {color: var(--white); font-weight: 400;} .tt-card span {color: var(--mid);}
+.tt-tag {font-size: .68rem; letter-spacing: .2em; text-transform: uppercase; color: var(--dim);}
+
+/* numbers big and white, labels dim */
+.stApp [data-testid="stMetric"] {background: transparent; padding: 0;}
+.stApp [data-testid="stMetricLabel"], .stApp [data-testid="stMetricLabel"] * {color: var(--dim) !important;
+  font-size: .64rem !important; letter-spacing: .1em; text-transform: uppercase; white-space: normal;}
+.stApp [data-testid="stMetricValue"], .stApp [data-testid="stMetricValue"] * {color: var(--white) !important;
+  font-size: 2.1rem !important; font-weight: 400 !important; letter-spacing: -.02em; line-height: 1.25;}
+.stApp [data-testid="stMetricDelta"], .stApp [data-testid="stMetricDelta"] * {color: var(--mid) !important;
+  background: transparent !important; font-size: .75rem !important;}
+
+/* thin progress bars (goals) */
+.stApp [data-testid="stProgressBarTrack"] {background: var(--cell) !important; height: 4px !important;}
+.stApp [data-testid="stProgressBarTrack"] > div {background: var(--white) !important; height: 4px !important;}
+.stApp code {background: var(--cell) !important; color: var(--text) !important; padding: 1px 5px;}
+
+/* tables */
+.stApp [data-testid="stDataFrame"] {border: 1px solid var(--border);}
+.stApp [data-testid="stToast"], .stApp [data-testid="stToastContainer"] * {background: var(--black); color: var(--text);}
+
+/* segmented per-app rows, as the phone's app list */
+.tt-rows {margin: .2rem 0 1rem;}
+.tt-row {padding: .75rem 0 .7rem; border-bottom: 1px solid var(--line);}
+.tt-row .top {display: flex; justify-content: space-between; gap: 1rem; align-items: baseline;}
+.tt-row .name {color: var(--text); font-size: .95rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;}
+.tt-row .tag {color: var(--dim); font-size: .7rem; margin-left: .4rem; letter-spacing: .04em;}
+.tt-row .val {color: var(--mid); font-size: .95rem; white-space: nowrap;}
+.tt-row .hint {color: var(--dim); font-size: .7rem; margin-right: .8rem;}
+.tt-row .bar {display: grid; grid-template-columns: repeat(40, 1fr); gap: 2px; margin-top: .5rem;}
+.tt-row .bar i {height: 5px; background: var(--cell); display: block;}
+.tt-row .bar i.on {background: var(--c);}
+.tt-legend {color: var(--dim); font-size: .7rem; letter-spacing: .04em;}

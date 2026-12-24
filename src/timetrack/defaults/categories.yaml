@@ -1,0 +1,75 @@
+# Category rules. Copy lives at ~/.config/timetrack/categories.yaml.
+#
+# Categories are checked top to bottom; the first rule that matches wins, so
+# put specific rules (YouTube lectures) above broad ones (YouTube in general).
+# A rule is a set of regexes (case-insensitive, `search` semantics) that must
+# ALL match. Fields: app (laptop app_id), title, site, package (phone),
+# label (friendly name), device (laptop|phone).
+#
+# score: -2 very distracting, -1 distracting, 0 neutral, +1 productive, +2 very productive
+
+categories:
+  - name: Social/Distraction
+    score: -2
+    rules:
+      - {site: "instagram\\.com|reddit\\.com|^x\\.com|twitter\\.com|facebook\\.com|youtube\\.com/shorts|tiktok\\.com|snapchat"}
+      - {package: "com\\.instagram\\.android|com\\.reddit\\.frontpage|com\\.twitter\\.android|com\\.snapchat\\.android|com\\.facebook\\.(katana|orca)|com\\.zhiliaoapp\\.musically|com\\.instagram\\.barcelona"}
+      - {device: phone, title: "\\breels?\\b|\\bshorts\\b"}
+
+  - name: Learning
+    score: 1
+    rules:
+      # Long-form YouTube counts as learning (Shorts are caught above as Social/Distraction).
+      # Move a channel you binge to Entertainment with a title rule there if needed.
+      - {site: "^youtube\\.com$"}
+      - {package: "^(com\\.google\\.android|app\\.revanced\\.android)\\.youtube$"}
+      - {site: "nptel\\.ac\\.in|coursera\\.org|udemy\\.com|edx\\.org|khanacademy\\.org|swayam|geeksforgeeks|w3schools|kaggle\\.com"}
+      - {package: "com\\.duolingo|org\\.coursera|com\\.udemy|com\\.nptel|org\\.khanacademy"}
+      - {app: "anki|okular|evince|org\\.gnome\\.Papers|zotero|obsidian"}
+
+  - name: Work/Code
+    score: 2
+    rules:
+      - {app: "VSCode|^code$|codium|cursor|zed|jetbrains|pycharm|idea|nvim|neovide|emacs|gedit|sublime"}
+      - {app: "kitty|alacritty|foot|ghostty|wezterm|gnome-terminal|org\\.gnome\\.Console|konsole|terminator"}
+      - {app: "^electron$", title: "^Claude$"}
+      - {title: "opencode|OpenCode"}
+      - {site: "github\\.com|gitlab\\.com|stackoverflow\\.com|stackexchange\\.com|leetcode\\.com|claude\\.ai|chatgpt\\.com|docs\\.|readthedocs|developer\\.|pypi\\.org|huggingface\\.co|arxiv\\.org|localhost|127\\.0\\.0\\.1|docs\\.google\\.com|overleaf"}
+      - {title: "documentation|\\bdocs\\b|API reference"}
+      - {package: "com\\.anthropic\\.claude|com\\.openai\\.chatgpt|com\\.github\\.android|com\\.termux"}
+      - {package: "org\\.documentfoundation\\.libreoffice|com\\.microsoft\\.office\\.|com\\.google\\.android\\.apps\\.docs"}
+
+  - name: Communication
+    score: 0
+    rules:
+      - {site: "whatsapp|mail\\.google\\.com|gmail|outlook|slack\\.com|discord\\.com|telegram|linkedin\\.com/messaging|meet\\.google\\.com|zoom\\.us"}
+      - {app: "slack|discord|vesktop|telegram|thunderbird|zoom|whatsapp|signal"}
+      - {package: "com\\.whatsapp|com\\.google\\.android\\.gm|com\\.Slack|com\\.discord|org\\.telegram|com\\.samsung\\.android\\.messaging|com\\.samsung\\.android\\.dialer|com\\.google\\.android\\.apps\\.messaging|com\\.microsoft\\.teams|org\\.thoughtcrime\\.securesms|com\\.samsung\\.android\\.incallui|com\\.linkedin\\.android"}
+
+  # Music is a chill, not a trap: neutral. Above Entertainment so its rules win.
+  - name: Music
+    score: 0
+    rules:
+      - {site: "spotify"}
+      - {package: "com\\.spotify\\.music"}
+      - {app: "spotify"}
+
+  - name: Entertainment
+    score: -1
+    rules:
+      - {site: "netflix\\.com|primevideo\\.com|hotstar\\.com|jiocinema|twitch\\.tv|music\\.youtube"}
+      - {package: "com\\.netflix|in\\.startv\\.hotstar|com\\.amazon\\.avod|tv\\.twitch|com\\.jio\\.media|com\\.mxtech|com\\.lagradost\\.cloudstream3"}
+      - {app: "mpv|vlc|steam|celluloid|totem"}
+
+  # Phone browsers: Android's usage data doesn't say which site, so they're neutral.
+  - name: Browsing
+    score: 0
+    rules:
+      - {package: "com\\.android\\.chrome|com\\.brave\\.browser|com\\.opera\\.|com\\.sec\\.android\\.app\\.sbrowser|org\\.mozilla\\.f"}
+
+  - name: Utilities
+    score: 0
+    rules:
+      - {package: "googlequicksearchbox|\\.files$|\\.myfiles$|documentsui|com\\.android\\.vending|samsungapps|npci\\.upiapp|app\\.revanced\\.(manager|android\\.gms)|wssyncmldm|soundalive|zerodha"}
+      - {app: "nautilus|thunar|dolphin|settings|pavucontrol|blueman|nm-connection|org\\.gnome\\.|dms|quickshell"}
+      - {package: "com\\.android\\.settings|com\\.sec\\.android\\.app\\.camera|com\\.sec\\.android\\.gallery3d|com\\.google\\.android\\.apps\\.maps|com\\.phonepe|net\\.one97\\.paytm|com\\.google\\.android\\.apps\\.nbu\\.paisa|com\\.samsung\\.android\\.app\\.notes|com\\.sec\\.android\\.app\\.clockpackage|com\\.samsung\\.android\\.calendar"}

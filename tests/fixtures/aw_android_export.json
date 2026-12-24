@@ -1,0 +1,41 @@
+{
+  "buckets": {
+    "aw-watcher-android-test": {
+      "id": "aw-watcher-android-test",
+      "created": "2026-10-01T00:00:00.000Z",
+      "name": null,
+      "type": "currentwindow",
+      "client": "aw-android",
+      "hostname": "Unknown",
+      "events": [
+        {"timestamp": "2026-10-30T16:00:00.000Z", "duration": 300.5,
+         "data": {"app": "Instagram", "package": "com.instagram.android", "classname": "com.instagram.mainactivity.InstagramMainActivity"}},
+        {"timestamp": "2026-10-30T16:05:10.000Z", "duration": 60.0,
+         "data": {"app": "WhatsApp", "package": "com.whatsapp", "classname": "com.whatsapp.home.ui.HomeActivity"}},
+        {"timestamp": "2026-10-30T16:06:30.000Z", "duration": 0.4,
+         "data": {"app": "One UI Home", "package": "com.sec.android.app.launcher", "classname": "x"}},
+        {"timestamp": "2026-10-30T16:07:00.000Z", "duration": 120.0,
+         "data": {"app": "Example Bank", "package": "com.example.bank", "classname": "x.MainActivity"}}
+      ]
+    },
+    "aw-watcher-android-unlock": {
+      "id": "aw-watcher-android-unlock",
+      "type": "os.lockscreen.unlocks",
+      "client": "aw-android",
+      "hostname": "Unknown",
+      "events": [
+        {"timestamp": "2026-10-30T15:59:58.000Z", "duration": 0.0, "data": {}},
+        {"timestamp": "2026-10-30T18:00:00.000Z", "duration": 0.0, "data": {}}
+      ]
+    },
+    "aw-watcher-window_laptop": {
+      "id": "aw-watcher-window_laptop",
+      "type": "currentwindow",
+      "client": "aw-watcher-window",
+      "hostname": "laptop",
+      "events": [
+        {"timestamp": "2026-10-30T16:00:00.000Z", "duration": 50.0, "data": {"app": "Firefox", "title": "x"}}
+      ]
+    }
+  }
+}
