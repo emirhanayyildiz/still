@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "timetrack-relay",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-05",
+  // Secret, never committed: ENROLL_KEY (`wrangler secret put ENROLL_KEY`).
+  "durable_objects": {
+    "bindings": [{ "name": "MAILBOX", "class_name": "Mailbox" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Mailbox"] }]
+}
