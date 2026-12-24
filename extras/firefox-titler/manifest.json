@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "timetrack helper",
+  "version": "1.1",
+  "description": "Window-title site hints for the local timetrack collector, Shorts-to-normal-video redirect, and a breathing pause before social feeds. Sends nothing anywhere.",
+  "permissions": [
+    "tabs",
+    "storage"
+  ],
+  "background": {
+    "scripts": [
+      "background.js"
+    ]
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "timetrack-titler@local",
+      "strict_min_version": "115.0"
+    }
+  }
+}
