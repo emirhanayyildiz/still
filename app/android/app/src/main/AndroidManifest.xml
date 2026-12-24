@@ -1,0 +1,174 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission
+        android:name="android.permission.PACKAGE_USAGE_STATS"
+        tools:ignore="ProtectedPermissions" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Grey hours: colour correction is a secure setting. Granted once over USB with
+         `adb shell pm grant dev.timetrack.app android.permission.WRITE_SECURE_SETTINGS`. -->
+    <uses-permission
+        android:name="android.permission.WRITE_SECURE_SETTINGS"
+        tools:ignore="ProtectedPermissions" />
+    <!-- Grey hours switches on time when allowed; otherwise Android may delay it a few minutes. -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <!-- Focus sessions: priority-only Do Not Disturb while focusing, once the user allows it
+         under Settings → Do Not Disturb access (without this the app is not even listed there). -->
+    <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
+    <!-- Pause screen: a quiet foreground service reads usage events to see app switches (no
+         accessibility service: UPI and banking apps refuse to run beside one), and "display over
+         other apps" is what lets a background app open the pause screen. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+
+    <application
+        android:label="still"
+        android:name="${applicationName}"
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:taskAffinity=""
+            android:theme="@style/LaunchTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize">
+            <!-- Specifies an Android theme to apply to this Activity as soon as
+                 the Android process has started. This theme is visible to the user
+                 while the Flutter UI initializes. After that, this theme continues
+                 to determine the Window background behind the Flutter UI. -->
+            <meta-data
+              android:name="io.flutter.embedding.android.NormalTheme"
+              android:resource="@style/NormalTheme"
+              />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            <!-- Share → timetrack: send text or a link to the laptop -->
+            <intent-filter android:label="Send to laptop">
+                <action android:name="android.intent.action.SEND"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:mimeType="text/plain"/>
+            </intent-filter>
+        </activity>
+        <!-- Pause screen over distracting apps; launched by WatchService, never from recents. -->
+        <activity
+            android:name=".focus.PauseActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:launchMode="singleTask"
+            android:taskAffinity="dev.timetrack.app.pause"
+            android:theme="@style/PauseTheme" />
+        <!-- Watches which app comes to the front (usage events, about once a second, screen on). -->
+        <service
+            android:name=".focus.WatchService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Shows a pause screen before apps the user marked as distracting" />
+        </service>
+        <!-- Grey hours: window edges, and a re-check after boot, updates and clock changes. -->
+        <receiver
+            android:name=".focus.GreyReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="dev.timetrack.app.GREY_TICK" />
+            </intent-filter>
+        </receiver>
+        <!-- Focus sessions: the end of the block and of the break, "+5 min", and a re-check
+             after boot, updates and clock changes. -->
+        <receiver
+            android:name=".focus.SessionReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+        </receiver>
+        <!-- Home-screen usage widget: screen time, distracting time, unlocks, swipes today. -->
+        <receiver
+            android:name=".focus.UsageWidget"
+            android:label="usage"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/usage_widget_info" />
+        </receiver>
+        <!-- Stress widget: three one-tap levels, logged without opening the app. Parked (enabled
+             false) together with the Focus page's row; see kStressParked in the Dart code. -->
+        <receiver
+            android:name=".focus.StressWidget"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/stress_widget_info" />
+        </receiver>
+        <!-- The widget's taps and the cause chips: our own PendingIntents only. -->
+        <receiver
+            android:name=".focus.StressActionReceiver"
+            android:exported="false" />
+        <!-- Session alarm and "+5 min": our own PendingIntents only. -->
+        <receiver
+            android:name=".focus.SessionActionReceiver"
+            android:exported="false" />
+        <!-- ML Kit (QR scanning in mobile_scanner) would upload usage logs to Google through the
+             datatransport CCT backend. The app may only ever talk to the relay, so the backend's
+             registration is removed: with no "cct" backend the runtime drops those events. The
+             classes stay, because ML Kit references them directly. -->
+        <service
+            android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery"
+            android:exported="false">
+            <meta-data
+                android:name="backend:com.google.android.datatransport.cct.CctBackendFactory"
+                tools:node="remove" />
+        </service>
+        <!-- Don't delete the meta-data below.
+             This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
+        <meta-data
+            android:name="flutterEmbedding"
+            android:value="2" />
+    </application>
+    <!-- Required to query activities that can process text, see:
+         https://developer.android.com/training/package-visibility and
+         https://developer.android.com/reference/android/content/Intent#ACTION_PROCESS_TEXT.
+
+         In particular, this is used by the Flutter engine in io.flutter.plugin.text.ProcessTextPlugin. -->
+    <queries>
+        <!-- The tracked short-form apps, so their install dates are visible (Android 11+). -->
+        <package android:name="com.instagram.android" />
+        <package android:name="com.reddit.frontpage" />
+        <package android:name="com.twitter.android" />
+        <package android:name="com.snapchat.android" />
+        <package android:name="com.zhiliaoapp.musically" />
+        <package android:name="com.facebook.katana" />
+        <!-- Home screens: left out of the phone's own screen time, and never paused. -->
+        <intent>
+            <action android:name="android.intent.action.MAIN"/>
+            <category android:name="android.intent.category.HOME"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.PROCESS_TEXT"/>
+            <data android:mimeType="text/plain"/>
+        </intent>
+    </queries>
+</manifest>

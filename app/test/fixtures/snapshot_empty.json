@@ -1,0 +1,137 @@
+{
+ "schema": 1,
+ "generated_at": 1797102451303,
+ "laptop_last_active": null,
+ "phone_last_sync": null,
+ "phone_covered_until": null,
+ "today": {
+  "date": "2026-12-12",
+  "total_s": 0,
+  "by_device": {
+   "laptop": 0,
+   "phone": 0
+  },
+  "short_form_s": 0,
+  "top": [],
+  "categories": [],
+  "productive_s": 0,
+  "distracting_s": 0,
+  "unlocks": 0
+ },
+ "days": [],
+ "labels": {},
+ "cards": [
+  {
+   "kind": "info",
+   "title": "No data yet",
+   "text": "Nothing recorded in the last 7 days."
+  }
+ ],
+ "now": null,
+ "installs": [],
+ "phone_apps": [],
+ "day_start_hour": 4,
+ "limits": {
+  "distracting_s": 3600
+ },
+ "daily": [
+  {
+   "date": "2026-11-29",
+   "total_s": 0,
+   "distracting_s": 0,
+   "unlocks": 0,
+   "opens": 0
+  },
+  {
+   "date": "2026-11-30",
+   "total_s": 0,
+   "distracting_s": 0,
+   "unlocks": 0,
+   "opens": 0
+  },
+  {
+   "date": "2026-12-01",
+   "total_s": 0,
+   "distracting_s": 0,
+   "unlocks": 0,
+   "opens": 0
+  },
+  {
+   "date": "2026-12-02",
+   "total_s": 0,
+   "distracting_s": 0,
+   "unlocks": 0,
+   "opens": 0
+  },
+  {
+   "date": "2026-12-03",
+   "total_s": 0,
+   "distracting_s": 0,
+   "unlocks": 0,
+   "opens": 0
+  },
+  {
+   "date": "2026-12-04",
+   "total_s": 0,
+   "distracting_s": 0,
+   "unlocks": 0,
+   "opens": 0
+  },
+  {
+   "date": "2026-12-05",
+   "total_s": 0,
+   "distracting_s": 0,
+   "unlocks": 0,
+   "opens": 0
+  },
+  {
+   "date": "2026-12-06",
+   "total_s": 0,
+   "distracting_s": 0,
+   "unlocks": 0,
+   "opens": 0
+  },
+  {
+   "date": "2026-12-07",
+   "total_s": 0,
+   "distracting_s": 0,
+   "unlocks": 0,
+   "opens": 0
+  },
+  {
+   "date": "2026-12-08",
+   "total_s": 0,
+   "distracting_s": 0,
+   "unlocks": 0,
+   "opens": 0
+  },
+  {
+   "date": "2026-12-09",
+   "total_s": 0,
+   "distracting_s": 0,
+   "unlocks": 0,
+   "opens": 0
+  },
+  {
+   "date": "2026-12-10",
+   "total_s": 0,
+   "distracting_s": 0,
+   "unlocks": 0,
+   "opens": 0
+  },
+  {
+   "date": "2026-12-11",
+   "total_s": 0,
+   "distracting_s": 0,
+   "unlocks": 0,
+   "opens": 0
+  },
+  {
+   "date": "2026-12-12",
+   "total_s": 0,
+   "distracting_s": 0,
+   "unlocks": 0,
+   "opens": 0
+  }
+ ]
+}
