@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+*.db
+*.db-journal
+reports/
+phone-app/build/
+
+# Phone app signing: never commit keys
+app/android/key.properties
+*.jks
+*.keystore
